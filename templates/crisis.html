@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}The Opioid Crisis — Jake Chesnic{% endblock %}
+
+{% block body_class %}page-layout{% endblock %}
+
+{% block extra_head %}
+<!-- 3Dmol.js for molecular visualization -->
+<script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div id="page-wrapper">
+
+    <div class="page-header">
+        <h1>The Opioid Crisis</h1>
+        <p>Understanding what took Jake and hundreds of thousands of others.</p>
+    </div>
+
+    <!-- Intro -->
+    <section class="crisis-intro">
+        <p>
+            Jake passed away on October 5, 2016 — in the middle of what the CDC had already declared
+            a public health epidemic. Opioids alter the brain's chemistry in ways that make addiction
+            not a moral failing, but a physiological one. Understanding the science is part of
+            understanding what happened.
+        </p>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Molecular Viewer -->
+    <section class="molecule-section">
+        <h2 class="section-title">The Molecules</h2>
+        <p style="font-size:0.9em; color:rgba(255,255,255,0.55); margin-bottom:1em;">
+            These molecules bind to opioid receptors in the brain. Select one to view its 3D structure.
+        </p>
+
+        <div class="mol-controls">
+            <button class="mol-btn active" onclick="loadMolecule(5288826, this)" id="btn-morphine">
+                Morphine
+            </button>
+            <button class="mol-btn" onclick="loadMolecule(5462328, this)" id="btn-heroin">
+                Heroin
+            </button>
+            <button class="mol-btn" onclick="loadMolecule(3345, this)" id="btn-fentanyl">
+                Fentanyl
+            </button>
+        </div>
+
+        <div class="mol-viewer-container">
+            <div id="mol-viewer"></div>
+        </div>
+        <p class="mol-caption" id="mol-caption">Loading Morphine (CID: 5288826)&hellip;</p>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- How Opioids Affect the Body — expandable cards -->
+    <section>
+        <h2 class="section-title">How Opioids Affect the Body</h2>
+        <p style="font-size:0.9em; color:rgba(255,255,255,0.55); margin-bottom:1.5em;">
+            Click any card to expand.
+        </p>
+
+        <div class="info-cards">
+
+            <div class="info-card" onclick="toggleCard(this)">
+                <div class="info-card-header">
+                    <div class="info-card-title">
+                        <span class="card-icon">🧠</span>
+                        Brain &amp; Reward System
+                    </div>
+                    <span class="info-card-toggle icon solid fa-chevron-down"></span>
+                </div>
+                <div class="info-card-body">
+                    <p>
+                        Opioids bind to mu-opioid receptors concentrated in the brain's limbic system,
+                        triggering a massive release of dopamine — far beyond what food, sex, or
+                        natural rewards produce. This floods the nucleus accumbens (the brain's reward
+                        center), creating intense euphoria. Over time, the brain downregulates its own
+                        dopamine production and receptor sensitivity, meaning the person needs the drug
+                        just to feel normal. This is neurological dependency, not willpower failure.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-card" onclick="toggleCard(this)">
+                <div class="info-card-header">
+                    <div class="info-card-title">
+                        <span class="card-icon">🫁</span>
+                        Respiratory System
+                    </div>
+                    <span class="info-card-toggle icon solid fa-chevron-down"></span>
+                </div>
+                <div class="info-card-body">
+                    <p>
+                        Opioid receptors in the brainstem control the drive to breathe. When saturated
+                        by high-dose opioids, breathing slows — sometimes stopping entirely. This is
+                        opioid-induced respiratory depression, the mechanism of most overdose deaths.
+                        Fentanyl's potency (roughly 100x morphine) means a dose the size of a few
+                        grains of salt can cause respiratory arrest within minutes. Naloxone (Narcan)
+                        works by rapidly blocking these receptors, reversing the effect.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-card" onclick="toggleCard(this)">
+                <div class="info-card-header">
+                    <div class="info-card-title">
+                        <span class="card-icon">⚡</span>
+                        Pain Pathways
+                    </div>
+                    <span class="info-card-toggle icon solid fa-chevron-down"></span>
+                </div>
+                <div class="info-card-body">
+                    <p>
+                        Opioids were originally developed to treat severe pain because they interrupt
+                        pain signal transmission in the spinal cord and brain. Mu-opioid receptors
+                        along the dorsal horn of the spinal cord reduce the release of substance P
+                        and glutamate — neurotransmitters that carry pain signals upward. This is why
+                        opioids are effective for cancer pain or post-surgical recovery, but also why
+                        their legitimate medical use can become a gateway: the same pathways that
+                        suppress pain also produce reward.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-card" onclick="toggleCard(this)">
+                <div class="info-card-header">
+                    <div class="info-card-title">
+                        <span class="card-icon">🔁</span>
+                        Tolerance &amp; Dependence
+                    </div>
+                    <span class="info-card-toggle icon solid fa-chevron-down"></span>
+                </div>
+                <div class="info-card-body">
+                    <p>
+                        Tolerance develops because the brain adapts: it produces fewer receptors and
+                        reduces dopamine sensitivity. The same dose produces diminishing effects,
+                        driving dose escalation. Physical dependence means the brain has restructured
+                        itself around the presence of the drug — stopping causes severe withdrawal:
+                        muscle cramps, vomiting, anxiety, insomnia, and intense craving.
+                        Paradoxically, tolerance to euphoria develops faster than tolerance to
+                        respiratory depression, narrowing the margin between a "normal" dose and a
+                        lethal one.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 2016 Statistics -->
+    <section>
+        <h2 class="section-title">2016: The Year Jake Died</h2>
+        <p style="font-size:0.9em; color:rgba(255,255,255,0.55); margin-bottom:1.5em;">
+            These are not just numbers. Each one was someone's Jake.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">42,249</div>
+                <div class="stat-label">Total opioid overdose deaths in the U.S.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">~15,000</div>
+                <div class="stat-label">Deaths involving heroin</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">~20,000</div>
+                <div class="stat-label">Deaths involving synthetic opioids (fentanyl surge)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">116</div>
+                <div class="stat-label">Americans lost every single day</div>
+            </div>
+        </div>
+        <p style="font-size:0.8em; color:rgba(255,255,255,0.3);">
+            Sources: CDC National Center for Health Statistics, 2016 data.
+        </p>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Resources -->
+    <section>
+        <h2 class="section-title">If You Need Help</h2>
+        <ul class="resources-list">
+            <li>
+                <span class="resource-icon">📞</span>
+                <div class="resource-info">
+                    <strong>SAMHSA National Helpline</strong>
+                    <span>1-800-662-4357 (1-800-662-HELP) — Free, confidential, 24/7.
+                    Treatment referrals and information for substance use disorders.</span>
+                </div>
+            </li>
+            <li>
+                <span class="resource-icon">💬</span>
+                <div class="resource-info">
+                    <strong>Crisis Text Line</strong>
+                    <span>Text <strong>HOME</strong> to <strong>741741</strong> — Free, 24/7 text-based
+                    crisis support for people in crisis.</span>
+                </div>
+            </li>
+            <li>
+                <span class="resource-icon">💊</span>
+                <div class="resource-info">
+                    <strong>Naloxone (Narcan)</strong>
+                    <span>A prescription medication that can reverse opioid overdose.
+                    Available without a prescription at many pharmacies in most U.S. states.
+                    Ask your pharmacist. It saves lives.</span>
+                </div>
+            </li>
+            <li>
+                <span class="resource-icon">🌐</span>
+                <div class="resource-info">
+                    <strong>SAMHSA Treatment Locator</strong>
+                    <span><a href="https://findtreatment.gov" target="_blank" rel="noopener noreferrer">findtreatment.gov</a>
+                    — Find local treatment options.</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function() {
+    "use strict";
+
+    var viewer = null;
+    var molNames = {
+        5288826: 'Morphine',
+        5462328: 'Heroin',
+        3345:    'Fentanyl'
+    };
+
+    function initViewer() {
+        var element = document.getElementById('mol-viewer');
+        if (!element) return;
+
+        var config = {
+            backgroundColor: 'black',
+            id: 'mol-viewer'
+        };
+
+        viewer = $3Dmol.createViewer(element, config);
+        loadMolecule(5288826, document.getElementById('btn-morphine'));
+    }
+
+    window.loadMolecule = function(cid, btn) {
+        if (!viewer) return;
+
+        // Update button active states
+        var buttons = document.querySelectorAll('.mol-btn');
+        buttons.forEach(function(b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+
+        var name = molNames[cid] || 'Unknown';
+        document.getElementById('mol-caption').textContent =
+            'Loading ' + name + ' (PubChem CID: ' + cid + ')\u2026';
+
+        viewer.clear();
+
+        $3Dmol.download('cid:' + cid, viewer, {}, function() {
+            viewer.setStyle({}, {
+                stick: { colorscheme: 'greenCarbon', radius: 0.15 },
+                sphere: { colorscheme: 'greenCarbon', scale: 0.3 }
+            });
+            viewer.zoomTo();
+            viewer.render();
+            document.getElementById('mol-caption').textContent =
+                name + ' (PubChem CID: ' + cid + ')';
+        });
+    };
+
+    window.toggleCard = function(card) {
+        card.classList.toggle('open');
+    };
+
+    // Init viewer after 3Dmol is loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initViewer);
+    } else {
+        initViewer();
+    }
+
+})();
+</script>
+{% endblock %}

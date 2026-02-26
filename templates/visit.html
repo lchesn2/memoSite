@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Visit Jake — Jake Chesnic{% endblock %}
+
+{% block body_class %}page-layout{% endblock %}
+
+{% block extra_head %}
+<!-- Leaflet CSS -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="" />
+{% endblock %}
+
+{% block content %}
+<div id="page-wrapper">
+
+    <div class="page-header">
+        <h1>Visit Jake</h1>
+        <p>Lake Harbor Memorial Gardens, Muskegon, Michigan</p>
+    </div>
+
+    <!-- Map -->
+    <section class="map-section">
+        <h2 class="section-title">Jake's Resting Place</h2>
+        <div id="jake-map"></div>
+        <div class="map-actions">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=43.218389,-86.104410"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button">
+                Get Directions
+            </a>
+        </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Weather -->
+    <section class="weather-section">
+        <h2 class="section-title">Current Weather at Jake's Location</h2>
+        <div id="weather-widget">
+            <p class="weather-loading">Fetching weather&hellip;</p>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLEg="
+        crossorigin=""></script>
+
+<script>
+(function() {
+    "use strict";
+
+    var LAT = 43.218389;
+    var LON = -86.104410;
+
+    // ---- Leaflet Map ----
+    var map = L.map('jake-map', {
+        center: [LAT, LON],
+        zoom: 15,
+        scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Custom marker icon using teal accent color
+    var icon = L.divIcon({
+        html: '<div style="'
+            + 'width:20px;height:20px;'
+            + 'background:#1cb495;'
+            + 'border:3px solid #fff;'
+            + 'border-radius:50%;'
+            + 'box-shadow:0 0 12px rgba(28,180,149,0.7);'
+            + '"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+        popupAnchor: [0, -14],
+        className: ''
+    });
+
+    var marker = L.marker([LAT, LON], { icon: icon }).addTo(map);
+    marker.bindPopup(
+        '<h3>Jacob Richard Chesnic</h3>'
+        + '<p>May 25, 1995 &ndash; October 5, 2016</p>'
+        + '<p style="margin-top:0.4em;">Forever in our hearts.</p>'
+    ).openPopup();
+
+    // ---- Weather Widget ----
+    var widget = document.getElementById('weather-widget');
+
+    fetch('/weather')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.error === 'no_key') {
+                widget.innerHTML = '<p class="weather-no-key">'
+                    + 'To see live weather at Jake\'s location, '
+                    + 'add your free OpenWeatherMap API key to the <code>.env</code> file '
+                    + 'as <code>OPENWEATHER_API_KEY=your_key_here</code>. '
+                    + 'Get a free key at '
+                    + '<a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">openweathermap.org</a>.'
+                    + '</p>';
+                return;
+            }
+
+            if (data.error || !data.main) {
+                widget.innerHTML = '<p class="weather-error">'
+                    + 'Weather data unavailable right now. Please try again later.'
+                    + '</p>';
+                return;
+            }
+
+            var temp = Math.round(data.main.temp);
+            var feelsLike = Math.round(data.main.feels_like);
+            var humidity = data.main.humidity;
+            var condition = data.weather[0].description;
+            var windSpeed = Math.round(data.wind.speed);
+            var iconCode = data.weather[0].icon;
+            var iconUrl = 'https://openweathermap.org/img/wn/' + iconCode + '@2x.png';
+            var iconAlt = data.weather[0].main;
+
+            widget.innerHTML = ''
+                + '<div class="weather-display">'
+                +   '<img class="weather-icon-img" src="' + iconUrl + '" alt="' + iconAlt + '" />'
+                +   '<div class="weather-main">'
+                +     '<div class="weather-temp">' + temp + '&deg;F</div>'
+                +     '<p class="weather-condition">' + condition + '</p>'
+                +   '</div>'
+                +   '<div class="weather-details">'
+                +     '<div class="weather-detail-item">Feels like: <strong>' + feelsLike + '&deg;F</strong></div>'
+                +     '<div class="weather-detail-item">Humidity: <strong>' + humidity + '%</strong></div>'
+                +     '<div class="weather-detail-item">Wind: <strong>' + windSpeed + ' mph</strong></div>'
+                +   '</div>'
+                + '</div>'
+                + '<p class="weather-location-note">Lake Harbor Memorial Gardens, Muskegon, MI</p>';
+        })
+        .catch(function() {
+            widget.innerHTML = '<p class="weather-error">'
+                + 'Weather data unavailable right now.'
+                + '</p>';
+        });
+
+})();
+</script>
+{% endblock %}

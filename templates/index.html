@@ -1,69 +1,59 @@
-<!DOCTYPE HTML>
-<!--
-	Eventually by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Jacob Richard Chesnic</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="/static/assets/css/main.css" />
-	</head>
-	<body class="is-preload">
-		<!--<div style="background-image: url('/static/bg01.JPG');">-->
+{% extends "base.html" %}
 
-		<!-- Header -->
-			<header id="header">
-				<h1>Jake</h1>
-				<p>5/25/1995 - 10/5/2016
-				<!-- <p>21 years, 257 months, 7,834 weeks, 188,016 hours, 11,280,960 minutes, 676,857,600 seconds</p>-->
+{% block title %}Jake Chesnic — In Memoriam{% endblock %}
 
-				<nav>		<!--
-							<ul>
+{% block body_class %}{% endblock %}
 
-								<li><a href="#about">Shar</a></li>
-								<li><a href="#work">Memo</a></li>
-								<li><a href="#intro">Info</a></li>
-								<li><a href="#contact">Jake</a></li>
-							</ul>-->
-						</nav>
-				
-			</header>
+{% block content %}
+<!-- Background images (Eventually template uses these via main.js) -->
+<!-- main.js looks for 'images/bg01.jpg' etc. We override by injecting the BG div directly -->
+<div id="bg">
+    <div class="visible top"
+         style="background-image: url('{{ url_for('static', filename='DSC_0036.JPG') }}');
+                background-position: center top;
+                background-size: cover;"></div>
+    <div style="background-image: url('{{ url_for('static', filename='bg01.jpg') }}');
+                background-position: center;"></div>
+    <div style="background-image: url('{{ url_for('static', filename='bg02.jpg') }}');
+                background-position: center;"></div>
+</div>
 
-		<!-- Signup Form -->
-		<nav id="nav">
-		
-			<ul>
-			<form action="http://127.0.0.1:5000/pg2.html">
-				<button type="submit">Share</button>
-			</form><form action="http://127.0.0.1:5000/pg3.html">
-				<button type="submit"> Memos</button>
-			</form>
-		</ul>
-		</nav>
+<!-- Header -->
+<header id="header">
+    <img
+        src="{{ url_for('static', filename='DSC_0036.JPG') }}"
+        alt="Jake Chesnic"
+        class="home-photo"
+    />
 
-		<!-- Footer -->
-			<footer id="footer">
-				<ul class="icons">
-					<!-- <li><a href="#" class="fab fa-snapchat"><span class="label"></span></a></li>
-					<li><a href="#" class="fa fa-child"><span class="label"></span></a></li>-->
-					<li><a href="https://www.facebook.com/jake.chesnic" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-					
-					<li><a href='https://www.youtube.com/watch?v=j8aDHEPjFDI&list=PL9VE_499WffAGwb1tNoW8QnGBHmTPTwb3' class ="fa fa-battery-quarter"></a></li>
+    <h1>Jacob Richard Chesnic</h1>
 
+    <p>May 25, 1995 &ndash; October 5, 2016</p>
 
+    <!-- Flickering Candle -->
+    <div class="candle-wrapper">
+        <div class="candle">
+            <div class="glow"></div>
+            <div class="flame">
+                <div class="flame-outer"></div>
+                <div class="flame-inner"></div>
+            </div>
+            <div class="candle-wick"></div>
+            <div class="candle-body"></div>
+        </div>
+        <div class="forever-text">Forever 21</div>
+    </div>
 
+    <blockquote class="home-quote">
+        &ldquo;To live in the hearts of those we love is not to die.&rdquo;
+        <br><small>— Thomas Campbell</small>
+    </blockquote>
 
-				</ul>
-				<ul class="copyright">
-					<li>&copy; Untitled.</li><li>Credits: <a href="http://html5up.net">HTML5 UP</a></li>
-				</ul>
-			</footer>
-
-		<!-- Scripts -->
-			<script src="/static/assets/js/main.js"></script>
-
-	</body>
-</html>
+    <!-- Navigation buttons -->
+    <div class="home-nav-buttons">
+        <a href="{{ url_for('remember') }}" class="button">Share a Memory</a>
+        <a href="{{ url_for('crisis') }}" class="button">The Crisis</a>
+        <a href="{{ url_for('visit') }}" class="button">Visit Jake</a>
+    </div>
+</header>
+{% endblock %}

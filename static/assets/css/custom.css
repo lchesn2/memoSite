@@ -1,0 +1,773 @@
+/* ============================================================
+   Jake Chesnic Memorial — custom.css
+   Extends HTML5UP "Eventually" dark theme.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   GLOBAL OVERRIDES for multi-page scrollable layout
+   ------------------------------------------------------------ */
+
+/* Inner pages need scrolling; home stays fullscreen */
+body.page-layout {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+}
+
+body.page-layout #page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6em 2em 4em 2em;
+}
+
+@media screen and (max-width: 736px) {
+  body.page-layout #page-wrapper {
+    padding: 5em 1.25em 3em 1.25em;
+  }
+}
+
+/* ------------------------------------------------------------
+   SITE-WIDE NAVIGATION BAR
+   ------------------------------------------------------------ */
+
+#site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.75em 2em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#site-nav .nav-brand {
+  color: #fff;
+  font-size: 1em;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: none;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+#site-nav .nav-brand:hover {
+  opacity: 1;
+  color: #1cb495 !important;
+}
+
+#site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25em;
+}
+
+#site-nav ul li {
+  padding: 0;
+}
+
+#site-nav ul li a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-bottom: none;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4em 0.9em;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#site-nav ul li a:hover,
+#site-nav ul li a.active {
+  color: #fff !important;
+  background-color: rgba(28, 180, 149, 0.25);
+}
+
+#site-nav ul li a.active {
+  color: #1cb495 !important;
+}
+
+/* ------------------------------------------------------------
+   HOME PAGE — CANDLE ANIMATION
+   ------------------------------------------------------------ */
+
+.candle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5em 0 2em 0;
+}
+
+.candle {
+  position: relative;
+  width: 24px;
+}
+
+.candle-body {
+  width: 24px;
+  height: 60px;
+  background: linear-gradient(to bottom, #f5e6c8, #e8d0a0);
+  border-radius: 3px 3px 2px 2px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.candle-wick {
+  width: 2px;
+  height: 10px;
+  background: #3a2a10;
+  margin: 0 auto;
+  border-radius: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.flame {
+  position: relative;
+  width: 14px;
+  height: 26px;
+  margin: 0 auto -2px auto;
+  animation: flicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.flame-outer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 26px;
+  background: radial-gradient(ellipse at 50% 100%, #f9a825 0%, #f57f17 40%, rgba(229, 57, 53, 0.6) 70%, transparent 100%);
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  filter: blur(1px);
+}
+
+.flame-inner {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 14px;
+  background: radial-gradient(ellipse at 50% 100%, #fff9c4 0%, #fff176 50%, rgba(255, 241, 118, 0) 100%);
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+}
+
+.glow {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(249, 168, 37, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%   { transform: rotate(-1deg) scaleX(1);    opacity: 1; }
+  15%  { transform: rotate(1.5deg) scaleX(0.95); opacity: 0.9; }
+  30%  { transform: rotate(-0.5deg) scaleX(1.05); opacity: 1; }
+  45%  { transform: rotate(2deg) scaleX(0.92);  opacity: 0.85; }
+  60%  { transform: rotate(-1deg) scaleX(1.02); opacity: 1; }
+  75%  { transform: rotate(1deg) scaleX(0.97);  opacity: 0.95; }
+  90%  { transform: rotate(-1.5deg) scaleX(1);  opacity: 1; }
+  100% { transform: rotate(-1deg) scaleX(1);    opacity: 1; }
+}
+
+@keyframes glow-pulse {
+  0%   { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50%  { opacity: 1;   transform: translateX(-50%) scale(1.3); }
+  100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+}
+
+.forever-text {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 0.75em;
+}
+
+/* ------------------------------------------------------------
+   HOME PAGE — PHOTO + LAYOUT
+   ------------------------------------------------------------ */
+
+.home-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid rgba(28, 180, 149, 0.5);
+  box-shadow: 0 0 30px rgba(28, 180, 149, 0.15), 0 4px 20px rgba(0,0,0,0.6);
+  display: block;
+  margin: 0 auto 1.5em auto;
+}
+
+.home-quote {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1em;
+  max-width: 480px;
+  margin: 0 auto 2em auto;
+  line-height: 1.7em;
+  border-left: 3px solid rgba(28, 180, 149, 0.4);
+  padding-left: 1em;
+  text-align: left;
+}
+
+.home-nav-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.home-nav-buttons .button {
+  min-width: 130px;
+}
+
+/* ------------------------------------------------------------
+   REMEMBER PAGE — MEMORY CARDS
+   ------------------------------------------------------------ */
+
+.section-title {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 1.25em 0;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25em;
+  margin-bottom: 3em;
+}
+
+.memory-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5em;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.memory-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(28, 180, 149, 0.3);
+}
+
+.memory-card .memory-author {
+  font-weight: 700;
+  color: #1cb495;
+  font-size: 0.9em;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.03em;
+}
+
+.memory-card .memory-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95em;
+  line-height: 1.65em;
+  margin: 0;
+}
+
+.memory-card .memory-date {
+  font-size: 0.75em;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 0.75em;
+}
+
+.no-memories {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+  padding: 1.5em 0;
+}
+
+.success-banner {
+  background: rgba(28, 180, 149, 0.15);
+  border: 1px solid rgba(28, 180, 149, 0.4);
+  border-radius: 6px;
+  color: #1cb495;
+  padding: 0.85em 1.25em;
+  margin-bottom: 2em;
+  font-size: 0.95em;
+}
+
+/* Share memory form wrapper */
+.share-form-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 2em;
+  margin-bottom: 3em;
+}
+
+.share-form-section .fields {
+  margin-bottom: 1.25em;
+}
+
+.share-form-section .field {
+  margin-bottom: 1.25em;
+}
+
+.share-form-section .field.half {
+  max-width: 360px;
+}
+
+/* ------------------------------------------------------------
+   CRISIS PAGE — INFO CARDS (EXPANDABLE)
+   ------------------------------------------------------------ */
+
+.crisis-intro {
+  margin-bottom: 2.5em;
+}
+
+.molecule-section {
+  margin-bottom: 3em;
+}
+
+.mol-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #0a0a0f;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 1em;
+}
+
+#mol-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.mol-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-bottom: 0.75em;
+}
+
+.mol-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.45em 1.1em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  height: auto;
+  line-height: 1.4;
+}
+
+.mol-btn:hover {
+  background: rgba(28, 180, 149, 0.2);
+  border-color: rgba(28, 180, 149, 0.5);
+  color: #fff;
+}
+
+.mol-btn.active {
+  background: rgba(28, 180, 149, 0.25);
+  border-color: #1cb495;
+  color: #1cb495;
+}
+
+.mol-caption {
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  margin-top: 0.4em;
+}
+
+/* Expandable info cards */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1em;
+  margin-bottom: 3em;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.info-card:hover {
+  border-color: rgba(28, 180, 149, 0.4);
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1em 1.25em;
+  user-select: none;
+}
+
+.info-card-title {
+  font-weight: 700;
+  font-size: 0.95em;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.info-card-title .card-icon {
+  font-size: 1.1em;
+}
+
+.info-card-toggle {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.9em;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.info-card.open .info-card-toggle {
+  transform: rotate(180deg);
+  color: #1cb495;
+}
+
+.info-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  padding: 0 1.25em;
+}
+
+.info-card.open .info-card-body {
+  max-height: 600px;
+  padding: 0 1.25em 1.25em 1.25em;
+}
+
+.info-card-body p {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7em;
+  margin: 0;
+}
+
+/* Stats display */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1em;
+  margin-bottom: 3em;
+}
+
+.stat-card {
+  background: rgba(229, 57, 53, 0.08);
+  border: 1px solid rgba(229, 57, 53, 0.25);
+  border-radius: 8px;
+  padding: 1.4em 1.25em;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2em;
+  font-weight: 700;
+  color: #ef5350;
+  line-height: 1em;
+  margin-bottom: 0.25em;
+}
+
+.stat-label {
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Resources section */
+.resources-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 3em;
+}
+
+.resources-list li {
+  padding: 1em 1.25em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.resources-list li:last-child {
+  border-bottom: none;
+}
+
+.resource-icon {
+  font-size: 1.2em;
+  margin-top: 0.1em;
+  flex-shrink: 0;
+}
+
+.resource-info strong {
+  display: block;
+  color: #fff;
+  font-size: 0.95em;
+  margin-bottom: 0.2em;
+}
+
+.resource-info span {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ------------------------------------------------------------
+   VISIT PAGE — MAP + WEATHER
+   ------------------------------------------------------------ */
+
+.map-section {
+  margin-bottom: 3em;
+}
+
+#jake-map {
+  width: 100%;
+  height: 400px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  /* Leaflet needs a defined height */
+}
+
+.map-actions {
+  margin-top: 1em;
+  display: flex;
+  gap: 0.75em;
+  flex-wrap: wrap;
+}
+
+/* Weather widget */
+.weather-section {
+  margin-bottom: 3em;
+}
+
+#weather-widget {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.75em;
+  min-height: 100px;
+}
+
+.weather-loading {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+.weather-no-key {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.9em;
+  line-height: 1.65em;
+}
+
+.weather-no-key code {
+  font-size: 0.9em;
+}
+
+.weather-error {
+  color: rgba(255, 100, 100, 0.8);
+  font-size: 0.9em;
+}
+
+.weather-display {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  flex-wrap: wrap;
+}
+
+.weather-icon-img {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.weather-main {
+  flex: 1;
+  min-width: 140px;
+}
+
+.weather-temp {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1em;
+  margin-bottom: 0.1em;
+}
+
+.weather-condition {
+  font-size: 1em;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: capitalize;
+  margin-bottom: 0;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.weather-detail-item {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.weather-detail-item strong {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.weather-location-note {
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 1em;
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   SHARED PAGE HEADER (inner pages)
+   ------------------------------------------------------------ */
+
+.page-header {
+  text-align: center;
+  padding: 2em 0 2.5em 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2.5em;
+}
+
+.page-header h1 {
+  font-size: 2.25em;
+  margin-bottom: 0.3em;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1em;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   LEAFLET MAP DARK OVERRIDES
+   ------------------------------------------------------------ */
+
+.leaflet-container {
+  background: #1a1a2e;
+}
+
+.leaflet-tile {
+  filter: brightness(0.75) saturate(0.6);
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 15, 20, 0.95);
+  color: #fff;
+  border: 1px solid rgba(28, 180, 149, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 15, 20, 0.95);
+}
+
+.leaflet-popup-content h3 {
+  color: #1cb495;
+  font-size: 1em;
+  margin-bottom: 0.25em;
+}
+
+.leaflet-popup-content p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85em;
+  margin: 0;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(15, 15, 20, 0.9) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(28, 180, 149, 0.3) !important;
+  color: #fff !important;
+}
+
+.leaflet-attribution-flag {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   SECTION DIVIDERS
+   ------------------------------------------------------------ */
+
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 2.5em 0;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE ADJUSTMENTS
+   ------------------------------------------------------------ */
+
+@media screen and (max-width: 600px) {
+  .memories-grid,
+  .info-cards,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-display {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+
+  .home-photo {
+    width: 140px;
+    height: 140px;
+  }
+}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Remember Jake — Jake Chesnic{% endblock %}
+
+{% block body_class %}page-layout{% endblock %}
+
+{% block content %}
+<div id="page-wrapper">
+
+    <div class="page-header">
+        <h1>Remember Jake</h1>
+        <p>Share a memory, something you miss, or a message for Jake.</p>
+    </div>
+
+    <!-- Success banner -->
+    {% if submitted %}
+    <div class="success-banner">
+        Your memory has been shared. Thank you for keeping Jake alive in our hearts.
+    </div>
+    {% endif %}
+
+    <!-- Share a Memory Form -->
+    <section>
+        <h2 class="section-title">Share a Memory</h2>
+        <div class="share-form-section">
+            <form action="{{ url_for('submit_memory') }}" method="post">
+                <div class="fields">
+                    <div class="field half">
+                        <label for="name">Your Name</label>
+                        <input type="text" name="name" id="name"
+                               placeholder="Your name" required />
+                    </div>
+                    <div class="field">
+                        <label for="message">Your Message</label>
+                        <textarea name="message" id="message" rows="5"
+                                  placeholder="A memory, something you miss, or something you wish you could share with Jake..."
+                                  required></textarea>
+                    </div>
+                </div>
+                <input type="submit" value="Post Memory" class="button primary" />
+            </form>
+        </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Display Memories -->
+    <section>
+        <h2 class="section-title">Memories</h2>
+
+        {% if memories %}
+        <div class="memories-grid">
+            {% for memory in memories %}
+            <div class="memory-card">
+                <div class="memory-author">{{ memory.name }}</div>
+                <p class="memory-text">{{ memory.message }}</p>
+                {% if memory.timestamp %}
+                <div class="memory-date">
+                    {{ memory.timestamp[:10] if memory.timestamp else '' }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-memories">No memories yet — be the first to share one.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

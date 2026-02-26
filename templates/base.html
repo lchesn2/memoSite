@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<!--
+    Jake Chesnic Memorial Site
+    Built on HTML5UP "Eventually" template
+    html5up.net | @ajlkn
+    CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>{% block title %}Jake Chesnic — In Memoriam{% endblock %}</title>
+
+    <!-- HTML5UP Eventually base styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+    <!-- FontAwesome (already bundled in main.css import) -->
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/custom.css') }}" />
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="is-preload {% block body_class %}{% endblock %}">
+
+    <!-- Site Navigation -->
+    <nav id="site-nav">
+        <a href="{{ url_for('home') }}" class="nav-brand">Jake Chesnic</a>
+        <ul>
+            <li><a href="{{ url_for('home') }}"
+                {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="{{ url_for('remember') }}"
+                {% if request.endpoint == 'remember' %}class="active"{% endif %}>Remember</a></li>
+            <li><a href="{{ url_for('crisis') }}"
+                {% if request.endpoint == 'crisis' %}class="active"{% endif %}>The Crisis</a></li>
+            <li><a href="{{ url_for('visit') }}"
+                {% if request.endpoint == 'visit' %}class="active"{% endif %}>Visit Jake</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer id="footer">
+        <ul class="icons">
+            <li>
+                <a href="https://www.facebook.com/jake.chesnic"
+                   class="icon brands fa-facebook-f"
+                   target="_blank" rel="noopener noreferrer">
+                    <span class="label">Facebook</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/watch?v=j8aDHEPjFDI&list=PL9VE_499WffAGwb1tNoW8QnGBHmTPTwb3"
+                   class="icon brands fa-youtube"
+                   target="_blank" rel="noopener noreferrer">
+                    <span class="label">YouTube</span>
+                </a>
+            </li>
+        </ul>
+        <ul class="copyright">
+            <li>Jacob Richard Chesnic &mdash; May 25, 1995 &ndash; October 5, 2016</li>
+            <li>Template: <a href="http://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a></li>
+        </ul>
+    </footer>
+
+    <!-- HTML5UP Eventually JS (handles preload + background slideshow) -->
+    <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>
